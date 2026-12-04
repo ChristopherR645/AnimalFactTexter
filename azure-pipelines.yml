@@ -1,7 +1,7 @@
 trigger:
   branches:
     include:
-      - main
+      - master
 
 schedules:
   - cron: "0 15 * * *"          # UTC. 15:00 UTC = 9:00 AM Central in winter
