@@ -8,7 +8,7 @@ schedules:
     displayName: Daily animal fact
     branches:
       include:
-        - main
+        - master
     always: true                # run even with no new commits
 
 pool:
