@@ -50,6 +50,15 @@ stages:
               testResultsFiles: '**/*.trx'
               searchFolder: $(Agent.TempDirectory)
 
+          - script: dotnet publish AnimalFactTexter --configuration Release --output $(Build.ArtifactStagingDirectory)/app
+            displayName: Publish app
+
+          - task: PublishPipelineArtifact@1
+            displayName: Save build output
+            inputs:
+              targetPath: $(Build.ArtifactStagingDirectory)/app
+              artifact: animal-fact-app
+
   - stage: Send
     displayName: Send animal fact
     dependsOn: Build
