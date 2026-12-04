@@ -3,13 +3,21 @@ trigger:
     include:
       - master
 
+#schedules:
+  #- cron: "0 15 * * *"          # UTC. 15:00 UTC = 9:00 AM Central in winter
+    #displayName: Daily animal fact
+    #branches:
+      #include:
+        #- master
+    #always: true                # run even with no new commits
+
 schedules:
-  - cron: "0 15 * * *"          # UTC. 15:00 UTC = 9:00 AM Central in winter
-    displayName: Daily animal fact
+  - cron: "0 */3 * * *"
+    displayName: Animal fact every 3 hours
     branches:
       include:
         - master
-    always: true                # run even with no new commits
+    always: true
 
 pool:
   vmImage: ubuntu-latest        # if you use a self-hosted agent: replace with  name: Default
