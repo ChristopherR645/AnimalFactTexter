@@ -59,7 +59,7 @@ stages:
               targetPath: $(Build.ArtifactStagingDirectory)/app
               artifact: animal-fact-app
 
-  - stage: Send
+    - stage: Send
     displayName: Send animal fact
     dependsOn: Build
     # Only send on the schedule or a manual run, not on every push
@@ -77,3 +77,8 @@ stages:
             displayName: Send the fact
             env:
               NTFY_TOPIC: $(NtfyTopic)
+              SQL_CONNECTION_STRING: $(SqlConnectionString)
+
+          - script: curl -s -d "Animal fact pipeline failed" "ntfy.sh/$(NtfyTopic)"
+            displayName: Notify on failure
+            condition: failed()
