@@ -3,24 +3,16 @@ trigger:
     include:
       - master
 
-#schedules:
-  #- cron: "0 15 * * *"          # UTC. 15:00 UTC = 9:00 AM Central in winter
-    #displayName: Daily animal fact
-    #branches:
-      #include:
-        #- master
-    #always: true                # run even with no new commits
-
 schedules:
-  - cron: "0 */3 * * *"
-    displayName: Animal fact every 3 hours
+  - cron: "0 14,17,20,23 * * *"   # UTC: 8 AM, 11 AM, 2 PM, 5 PM Central (winter)
+    displayName: Animal fact four times a day
     branches:
       include:
         - master
     always: true
 
 pool:
-  vmImage: ubuntu-latest        # if you use a self-hosted agent: replace with  name: Default
+  vmImage: ubuntu-latest
 
 stages:
   - stage: Build
@@ -32,7 +24,7 @@ stages:
             displayName: Install .NET SDK
             inputs:
               packageType: sdk
-              version: 10.x       # must match your projects' target framework
+              version: 10.x
 
           - script: dotnet build --configuration Release
             displayName: Build
@@ -59,7 +51,7 @@ stages:
               targetPath: $(Build.ArtifactStagingDirectory)/app
               artifact: animal-fact-app
 
-    - stage: Send
+  - stage: Send
     displayName: Send animal fact
     dependsOn: Build
     # Only send on the schedule or a manual run, not on every push
