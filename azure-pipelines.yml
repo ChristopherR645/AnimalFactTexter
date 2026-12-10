@@ -4,8 +4,8 @@ trigger:
       - master
 
 schedules:
-  - cron: "0 14,17,20,23 * * *"   # UTC: 8 AM, 11 AM, 2 PM, 5 PM Central (winter)
-    displayName: Animal fact four times a day
+  - cron: "0 18 * * *"   # UTC: 8 AM, 11 AM, 2 PM, 5 PM Central (winter)
+    displayName: Daily fact at noon Central
     branches:
       include:
         - master
